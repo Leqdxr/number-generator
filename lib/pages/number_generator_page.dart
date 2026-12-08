@@ -1,4 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
 
 class NumberGeneratorPage extends StatefulWidget {
   const new({super.key});
@@ -7,9 +9,50 @@ class NumberGeneratorPage extends StatefulWidget {
   State<NumberGeneratorPage> createState() => _NumberGeneratorPageState();
 }
 
-class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
+final class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
+  final Random random = Random();
+  int leftNumber = 0;
+  int rightNumber = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    generateNumbers();
+  }
+
+  void generateNumbers() {
+    leftNumber = random.nextInt(100);
+    do {
+      rightNumber = random.nextInt(100);
+    } while (rightNumber == leftNumber);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          "Number Generator",
+          style: TextStyle(color: Colors.white, fontWeight: .bold),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
+      body: Center(
+        child: Row(
+          mainAxisAlignment: .spaceEvenly,
+          children: [
+            ElevatedButton(
+              onPressed: () {},
+              child: Text("$leftNumber"),
+            ),
+            ElevatedButton(
+              onPressed: () {},
+              child: Text("$rightNumber"),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
