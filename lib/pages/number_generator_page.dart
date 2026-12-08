@@ -13,6 +13,8 @@ final class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
   final Random random = Random();
   int leftNumber = 0;
   int rightNumber = 0;
+  int correct = 0;
+  int incorrect = 0;
 
   @override
   void initState() {
@@ -39,17 +41,26 @@ final class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
         backgroundColor: Colors.blue,
       ),
       body: Center(
-        child: Row(
-          mainAxisAlignment: .spaceEvenly,
+        child: Column(
+          mainAxisAlignment: .center,
           children: [
-            ElevatedButton(
-              onPressed: () {},
-              child: Text("$leftNumber"),
+            Row(
+              mainAxisAlignment: .spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text("$leftNumber"),
+                ),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text("$rightNumber"),
+                ),
+              ],
             ),
-            ElevatedButton(
-              onPressed: () {},
-              child: Text("$rightNumber"),
-            ),
+            SizedBox(height: 40),
+            Text("Result"),
+            Text("Correct: $correct"),
+            Text("Incorrect: $incorrect"),
           ],
         ),
       ),
