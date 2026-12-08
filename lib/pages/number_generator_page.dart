@@ -29,6 +29,17 @@ final class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
     } while (rightNumber == leftNumber);
   }
 
+  void checkGuess(int picked, int other) {
+    setState(() {
+      if (picked > other) {
+        correct++;
+      } else {
+        incorrect++;
+      }
+      generateNumbers();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,11 +59,11 @@ final class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
               mainAxisAlignment: .spaceEvenly,
               children: [
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () => checkGuess(leftNumber, rightNumber),
                   child: Text("$leftNumber"),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () => checkGuess(rightNumber, leftNumber),
                   child: Text("$rightNumber"),
                 ),
               ],
